@@ -1,12 +1,18 @@
 <?php
 
+// Inicializar las variables
+$victima = '';
+$agresor = '';
+$fecha = '';
+$descripcion = '';
+$errores = [];
+
+// Al pulsar enviar
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $victima = $_POST['victima'] ?? '';
     $agresor = $_POST['agresor'] ?? '';
     $fecha = $_POST['fecha'] ?? '';
     $descripcion = $_POST['descripcion'] ?? '';
-
-    $errores = [];
 
     if (mb_strlen($descripcion, 'UTF-8') < 10) {
         $errores['descripcion'] = 'La descripción debe tener al menos 10 caracteres';
@@ -15,6 +21,53 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!(preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $fecha, $matches) && checkdate((int)$matches[2], (int)$matches[3], (int)$matches[1]) && $fecha <= date('Y-m-d'))) {
         $errores['fecha'] = 'La fecha no es válida';
     }
+
+    if (!$errores) {
+        $nueva_incidencia = [
+            'victima' => $victima,
+            'agresor' => $agresor,
+            'fecha' => $fecha,
+            'descripcion' => $descripcion
+        ];
+
+        $error_guardado = guardarIncidencia($nueva_incidencia);
+
+        if ($error_guardado !== null) {
+            $errores['archivo'] = $error_guardado;
+        }
+    }
+}
+
+function guardarIncidencia($nuevaIncidencia) {
+    $ruta = 'datos/incidencias.json';
+
+    $contenido = file_get_contents($ruta);
+
+    if ($contenido === false) {
+        return 'No se pudo leer el archivo de incidencias';
+    }
+
+    $incidencias = json_decode($contenido, true);
+
+    if (!is_array($incidencias)) {
+        return 'El archivo de incidencias contiene datos inválidos';
+    }
+
+    $incidencias[] = $nuevaIncidencia;
+
+    $json = json_encode($incidencias, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+
+    if ($json === false) {
+        return 'No se pudieron convertir las incidencias a JSON';
+    }
+
+    $resultado = file_put_contents($ruta, $json, LOCK_EX);
+
+    if ($resultado === false) {
+        return 'No se pudo guardar la incidencia';
+    }
+
+    return null;
 }
 
 ?>
@@ -28,6 +81,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
     <form method="POST" action="incidencia.php">
+        <?php if (isset($errores['archivo'])): ?>
+            <p><?= htmlspecialchars($errores['archivo'], ENT_QUOTES, 'UTF-8') ?></p>
+        <?php endif; ?>
+
         <label for="victima">Nombre de la víctima:</label>
         <input type="text" id="victima" name="victima"
         value="<?= htmlspecialchars($victima ?? '', ENT_QUOTES, 'UTF-8') ?>"><br>
