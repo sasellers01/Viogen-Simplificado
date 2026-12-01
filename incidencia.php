@@ -1,0 +1,55 @@
+<?php
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $victima = $_POST['victima'] ?? '';
+    $agresor = $_POST['agresor'] ?? '';
+    $fecha = $_POST['fecha'] ?? '';
+    $descripcion = $_POST['descripcion'] ?? '';
+
+    $errores = [];
+
+    if (mb_strlen($descripcion, 'UTF-8') < 10) {
+        $errores['descripcion'] = 'La descripción debe tener al menos 10 caracteres';
+    }
+
+    if (!(preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $fecha, $matches) && checkdate((int)$matches[2], (int)$matches[3], (int)$matches[1]) && $fecha <= date('Y-m-d'))) {
+        $errores['fecha'] = 'La fecha no es válida';
+    }
+}
+
+?>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viogén Simplificado</title>
+</head>
+<body>
+    <form method="POST" action="incidencia.php">
+        <label for="victima">Nombre de la víctima:</label>
+        <input type="text" id="victima" name="victima"
+        value="<?= htmlspecialchars($victima ?? '', ENT_QUOTES, 'UTF-8') ?>"><br>
+
+        <label for="agresor">Nombre del agresor:</label>
+        <input type="text" id="agresor" name="agresor"
+        value="<?= htmlspecialchars($agresor ?? '', ENT_QUOTES, 'UTF-8') ?>"><br>
+
+        <label for="fecha">Fecha:</label>
+        <input type="date" id="fecha" name="fecha"
+        value="<?= htmlspecialchars($fecha ?? '', ENT_QUOTES, 'UTF-8') ?>"><br>
+        <?php if (isset($errores['fecha'])): ?>
+            <p><?= htmlspecialchars($errores['fecha'], ENT_QUOTES, 'UTF-8') ?></p>
+        <?php endif; ?>
+
+        <label for="descripcion">Descripción:</label>
+        <textarea id="descripcion" name="descripcion"><?= htmlspecialchars($descripcion ?? '', ENT_QUOTES, 'UTF-8') ?></textarea><br>
+        <?php if (isset($errores['descripcion'])): ?>
+            <p><?= htmlspecialchars($errores['descripcion'], ENT_QUOTES, 'UTF-8') ?></p>
+        <?php endif; ?>
+
+        <button type="submit">Enviar</button>
+    </form>
+</body>
+</html>
