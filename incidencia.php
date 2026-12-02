@@ -1,11 +1,11 @@
 <?php
-
 // Inicializar las variables
 $victima = '';
 $agresor = '';
 $fecha = '';
 $descripcion = '';
 $errores = [];
+$incidenciaGuardada = false;
 
 // Al pulsar enviar
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -30,10 +30,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'descripcion' => $descripcion
         ];
 
-        $error_guardado = guardarIncidencia($nueva_incidencia);
+        $error_guardado = guardarIncidencia($nueva_incidencia); 
 
         if ($error_guardado !== null) {
             $errores['archivo'] = $error_guardado;
+        } else {
+            $incidenciaGuardada = true;
         }
     }
 }
@@ -80,33 +82,48 @@ function guardarIncidencia($nuevaIncidencia) {
     <title>Viogén Simplificado</title>
 </head>
 <body>
-    <form method="POST" action="incidencia.php">
-        <?php if (isset($errores['archivo'])): ?>
-            <p><?= htmlspecialchars($errores['archivo'], ENT_QUOTES, 'UTF-8') ?></p>
-        <?php endif; ?>
+    <?php if ($incidenciaGuardada): ?>
+        <h1>Resumen de incidencia</h1>
 
-        <label for="victima">Nombre de la víctima:</label>
-        <input type="text" id="victima" name="victima"
-        value="<?= htmlspecialchars($victima ?? '', ENT_QUOTES, 'UTF-8') ?>"><br>
+        <ul>
+            <li>Nombre de la víctima: <?= htmlspecialchars($victima ?: 'Sin especificar', ENT_QUOTES, 'UTF-8') ?></li>
+            <li>Nombre del agresor: <?= htmlspecialchars($agresor ?: 'Sin especificar', ENT_QUOTES, 'UTF-8') ?></li>
+            <li>Fecha: <?= htmlspecialchars($fecha ?? '', ENT_QUOTES, 'UTF-8') ?></li>
+            <li>Descripción: <?= htmlspecialchars($descripcion ?? '', ENT_QUOTES, 'UTF-8') ?></li>
+        </ul>
 
-        <label for="agresor">Nombre del agresor:</label>
-        <input type="text" id="agresor" name="agresor"
-        value="<?= htmlspecialchars($agresor ?? '', ENT_QUOTES, 'UTF-8') ?>"><br>
+        <a href="incidencia.php">Registrar otra incidencia</a>
+    <?php else: ?>
+        <h1>Formulario de incidencia</h1>
 
-        <label for="fecha">Fecha:</label>
-        <input type="date" id="fecha" name="fecha"
-        value="<?= htmlspecialchars($fecha ?? '', ENT_QUOTES, 'UTF-8') ?>"><br>
-        <?php if (isset($errores['fecha'])): ?>
-            <p><?= htmlspecialchars($errores['fecha'], ENT_QUOTES, 'UTF-8') ?></p>
-        <?php endif; ?>
+        <form method="POST" action="incidencia.php">
+            <?php if (isset($errores['archivo'])): ?>
+                <p><?= htmlspecialchars($errores['archivo'], ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
 
-        <label for="descripcion">Descripción:</label>
-        <textarea id="descripcion" name="descripcion"><?= htmlspecialchars($descripcion ?? '', ENT_QUOTES, 'UTF-8') ?></textarea><br>
-        <?php if (isset($errores['descripcion'])): ?>
-            <p><?= htmlspecialchars($errores['descripcion'], ENT_QUOTES, 'UTF-8') ?></p>
-        <?php endif; ?>
+            <label for="victima">Nombre de la víctima:</label>
+            <input type="text" id="victima" name="victima"
+            value="<?= htmlspecialchars($victima ?? '', ENT_QUOTES, 'UTF-8') ?>"><br>
 
-        <button type="submit">Enviar</button>
-    </form>
+            <label for="agresor">Nombre del agresor:</label>
+            <input type="text" id="agresor" name="agresor"
+            value="<?= htmlspecialchars($agresor ?? '', ENT_QUOTES, 'UTF-8') ?>"><br>
+
+            <label for="fecha">Fecha:</label>
+            <input type="date" id="fecha" name="fecha"
+            value="<?= htmlspecialchars($fecha ?? '', ENT_QUOTES, 'UTF-8') ?>"><br>
+            <?php if (isset($errores['fecha'])): ?>
+                <p><?= htmlspecialchars($errores['fecha'], ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
+
+            <label for="descripcion">Descripción:</label>
+            <textarea id="descripcion" name="descripcion"><?= htmlspecialchars($descripcion ?? '', ENT_QUOTES, 'UTF-8') ?></textarea><br>
+            <?php if (isset($errores['descripcion'])): ?>
+                <p><?= htmlspecialchars($errores['descripcion'], ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
+
+            <button type="submit">Enviar</button>
+        </form>
+    <?php endif; ?>
 </body>
 </html>
