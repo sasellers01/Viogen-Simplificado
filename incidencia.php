@@ -86,10 +86,10 @@ function guardarIncidencia($nuevaIncidencia) {
         <h1>Resumen de incidencia</h1>
 
         <ul>
-            <li>Nombre de la víctima: <?= htmlspecialchars($victima ?: 'Sin especificar', ENT_QUOTES, 'UTF-8') ?></li>
-            <li>Nombre del agresor: <?= htmlspecialchars($agresor ?: 'Sin especificar', ENT_QUOTES, 'UTF-8') ?></li>
-            <li>Fecha: <?= htmlspecialchars($fecha ?? '', ENT_QUOTES, 'UTF-8') ?></li>
-            <li>Descripción: <?= htmlspecialchars($descripcion ?? '', ENT_QUOTES, 'UTF-8') ?></li>
+            <li><strong>Nombre de la víctima:</strong> <?= htmlspecialchars($victima ?: 'Sin especificar', ENT_QUOTES, 'UTF-8') ?></li>
+            <li><strong>Nombre del agresor:</strong> <?= htmlspecialchars($agresor ?: 'Sin especificar', ENT_QUOTES, 'UTF-8') ?></li>
+            <li><strong>Fecha:</strong> <?= htmlspecialchars($fecha ?? '', ENT_QUOTES, 'UTF-8') ?></li>
+            <li><strong>Descripción:</strong> <?= htmlspecialchars($descripcion ?? '', ENT_QUOTES, 'UTF-8') ?></li>
         </ul>
 
         <a href="incidencia.php">Registrar otra incidencia</a>
@@ -98,32 +98,34 @@ function guardarIncidencia($nuevaIncidencia) {
 
         <form method="POST" action="incidencia.php">
             <?php if (isset($errores['archivo'])): ?>
-                <p><?= htmlspecialchars($errores['archivo'], ENT_QUOTES, 'UTF-8') ?></p>
+                <p><?= htmlspecialchars($errores['archivo'], ENT_QUOTES, 'UTF-8'); ?></p>
             <?php endif; ?>
 
             <label for="victima">Nombre de la víctima:</label>
             <input type="text" id="victima" name="victima"
-            value="<?= htmlspecialchars($victima ?? '', ENT_QUOTES, 'UTF-8') ?>"><br>
+            value="<?= htmlspecialchars($victima ?? '', ENT_QUOTES, 'UTF-8'); ?>"><br>
 
             <label for="agresor">Nombre del agresor:</label>
             <input type="text" id="agresor" name="agresor"
-            value="<?= htmlspecialchars($agresor ?? '', ENT_QUOTES, 'UTF-8') ?>"><br>
+            value="<?= htmlspecialchars($agresor ?? '', ENT_QUOTES, 'UTF-8'); ?>"><br>
 
             <label for="fecha">Fecha:</label>
             <input type="date" id="fecha" name="fecha"
-            value="<?= htmlspecialchars($fecha ?? '', ENT_QUOTES, 'UTF-8') ?>"><br>
+            value="<?= htmlspecialchars($fecha ?? '', ENT_QUOTES, 'UTF-8'); ?>"><br>
             <?php if (isset($errores['fecha'])): ?>
-                <p><?= htmlspecialchars($errores['fecha'], ENT_QUOTES, 'UTF-8') ?></p>
+                <p><?= htmlspecialchars($errores['fecha'], ENT_QUOTES, 'UTF-8'); ?></p>
             <?php endif; ?>
 
             <label for="descripcion">Descripción:</label>
-            <textarea id="descripcion" name="descripcion"><?= htmlspecialchars($descripcion ?? '', ENT_QUOTES, 'UTF-8') ?></textarea><br>
+            <textarea id="descripcion" name="descripcion"><?= htmlspecialchars($descripcion ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea><br>
             <?php if (isset($errores['descripcion'])): ?>
-                <p><?= htmlspecialchars($errores['descripcion'], ENT_QUOTES, 'UTF-8') ?></p>
+                <p><?= htmlspecialchars($errores['descripcion'], ENT_QUOTES, 'UTF-8'); ?></p>
             <?php endif; ?>
 
             <button type="submit">Enviar</button>
         </form>
     <?php endif; ?>
+    
+    <a href="index.php">Volver al inicio</a>
 </body>
 </html>

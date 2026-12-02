@@ -1,1 +1,14 @@
-[]
+[
+    {
+        "victima": "María",
+        "agresor": "Carlos",
+        "fecha": "2026-12-01",
+        "descripcion": "Primera incidencia de prueba"
+    },
+    {
+        "victima": "",
+        "agresor": "Juan",
+        "fecha": "2026-12-02",
+        "descripcion": "Segunda incidencia de prueba"
+    }
+]
